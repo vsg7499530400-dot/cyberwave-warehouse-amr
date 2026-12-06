@@ -4,7 +4,7 @@ An interactive 3D warehouse simulation and autonomous navigation project built o
 
 ## Live Working Project Link
 
-* **Cyberwave Environment:** https://cyberwave.com/environment-viewer?uuid=91346d86-c0b5-4500-8377-4abf7d1c96d0&public_key=fL5eux9e0kn3KVwLcZLY5TV7mffgef5o2Aay-YLLMZE
+* **Cyberwave Environment:** https://cyberwave.com/vikrant-sushilkumar-gawais-workspace/envs/realistic-indoor-warehouse-robotics-environment
 * **Environment Slug:** `vikrant-sushilkumar-gawais-workspace/envs/realistic-indoor-warehouse-robotics-environment`
 * **Primary Robot Twin:** `Warehouse AMR Go2` (`unitree/go2`, UUID `91903c29-a119-40b4-bd49-424e4c9173f0`)
 * **Workflow:** `Warehouse AMR Demonstration` (`a6b9b95c-3579-4a91-b655-6001e22d53f2`, `execution_target: simulation`)
