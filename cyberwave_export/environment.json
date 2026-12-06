@@ -1,0 +1,1330 @@
+{
+  "uuid": "91346d86-c0b5-4500-8377-4abf7d1c96d0",
+  "name": "realistic indoor warehouse robotics environment",
+  "slug": "vikrant-sushilkumar-gawais-workspace/envs/realistic-indoor-warehouse-robotics-environment",
+  "description": "Create a realistic indoor warehouse robotics environment for an AI-powered autonomous mobile robot.\n\nThe environment should include:\n- A large warehouse floor with clearly marked navigation paths.\n- Multiple storage racks and shelves containing boxes.\n- Different obstacles such as boxes, pallets and small objects placed along the paths.\n- An autonomous mobile robot with a front-facing RGB camera and obstacle detection sensors.\n- Clearly defined starting and destination points.\n- Enough open spac",
+  "workspace_uuid": "4d41d606-21f5-447e-b9da-1c4622ebf23b",
+  "visibility": "private",
+  "revision": "2026-12-05T08:57:40.810518+00:00",
+  "area_count": 0,
+  "waypoint_count": 5,
+  "waypoints": [
+    {
+      "id": "navigation-start",
+      "name": "START - AMR staging",
+      "position": {
+        "x": -10.0,
+        "y": 0.0,
+        "z": 0.12
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "revision": "2026-12-05T06:02:44.204251+00:00"
+    },
+    {
+      "id": "navigation-destination",
+      "name": "DESTINATION - dispatch arrival",
+      "position": {
+        "x": 10.0,
+        "y": 0.0,
+        "z": 0.12
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "revision": "2026-12-05T06:02:45.680824+00:00"
+    },
+    {
+      "id": "navigation-destination-b",
+      "name": "Destination B - South receiving",
+      "position": {
+        "x": 10.0,
+        "y": -6.0,
+        "z": 0.12
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "revision": "2026-12-05T06:20:06.229869+00:00"
+    },
+    {
+      "id": "navigation-avoid-south",
+      "name": "Avoidance Lane South",
+      "position": {
+        "x": -3.0,
+        "y": -1.25,
+        "z": 0.12
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "revision": "2026-12-05T08:57:40.389220+00:00"
+    },
+    {
+      "id": "navigation-avoid-north",
+      "name": "Avoidance Lane North",
+      "position": {
+        "x": 3.0,
+        "y": 1.15,
+        "z": 0.12
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "revision": "2026-12-05T08:57:40.849790+00:00"
+    }
+  ],
+  "procedural_primitive_count": 39,
+  "procedural_primitives": [
+    {
+      "id": "warehouse-floor",
+      "name": "Warehouse concrete floor 24m x 18m",
+      "primitive_type": "ground",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.06
+      },
+      "size": {
+        "x": 23.989004,
+        "y": 18.0,
+        "z": 0.08
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "visible": true,
+      "locked": false,
+      "metadata": {
+        "ui_icon": "surface",
+        "support_role": "ground_floor",
+        "template_key": "cyberwave/ground",
+        "semantic_tags": [
+          "ground",
+          "floor",
+          "support_surface",
+          "grounding_surface",
+          "placement_surface",
+          "navigable_surface"
+        ],
+        "placement_policy": "preserve_anchor",
+        "template_version": "1.0.0",
+        "physics": {
+          "body_type": "static",
+          "fixed_base": true,
+          "disable_collision": false
+        }
+      },
+      "revision": "2026-12-05T07:35:09.066770+00:00"
+    },
+    {
+      "id": "warehouse-shell",
+      "name": "Warehouse cutaway perimeter walls",
+      "primitive_type": "wall_path",
+      "position": {
+        "x": 0.0,
+        "y": 0.045,
+        "z": 2.35
+      },
+      "size": {
+        "x": 23.78,
+        "y": 17.69,
+        "z": 4.5
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "visible": true,
+      "locked": false,
+      "metadata": {
+        "template_key": "cyberwave/wall_path",
+        "spatial_traits": [
+          "coarse_layout_bbox"
+        ],
+        "template_version": "1.0.0",
+        "parameter_defined_dimensions": true,
+        "physics": {
+          "body_type": "static",
+          "fixed_base": true,
+          "disable_collision": false
+        }
+      },
+      "revision": "2026-12-05T06:34:06.481706+00:00"
+    },
+    {
+      "id": "rack-a",
+      "name": "Storage rack A northwest",
+      "primitive_type": "pallet_rack_array",
+      "position": {
+        "x": -5.0,
+        "y": 4.0,
+        "z": 1.6
+      },
+      "size": {
+        "x": 6.08,
+        "y": 1.2,
+        "z": 3.0
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "visible": true,
+      "locked": false,
+      "metadata": {
+        "template_key": "cyberwave/pallet_rack_array",
+        "template_version": "1.0.0",
+        "physics": {
+          "body_type": "static",
+          "fixed_base": true,
+          "disable_collision": false
+        }
+      },
+      "revision": "2026-12-05T05:58:42.627437+00:00",
+      "support_levels": [
+        {
+          "level": 1,
+          "top_z_m": 0.64
+        },
+        {
+          "level": 2,
+          "top_z_m": 1.64
+        },
+        {
+          "level": 3,
+          "top_z_m": 2.64
+        }
+      ]
+    },
+    {
+      "id": "rack-b",
+      "name": "Storage rack B northeast",
+      "primitive_type": "pallet_rack_array",
+      "position": {
+        "x": 5.0,
+        "y": 4.0,
+        "z": 1.6
+      },
+      "size": {
+        "x": 6.08,
+        "y": 1.2,
+        "z": 3.0
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "visible": true,
+      "locked": false,
+      "metadata": {
+        "template_key": "cyberwave/pallet_rack_array",
+        "template_version": "1.0.0",
+        "physics": {
+          "body_type": "static",
+          "fixed_base": true,
+          "disable_collision": false
+        }
+      },
+      "revision": "2026-12-05T05:58:43.199359+00:00",
+      "support_levels": [
+        {
+          "level": 1,
+          "top_z_m": 0.64
+        },
+        {
+          "level": 2,
+          "top_z_m": 1.64
+        },
+        {
+          "level": 3,
+          "top_z_m": 2.64
+        }
+      ]
+    },
+    {
+      "id": "rack-c",
+      "name": "Storage rack C southwest",
+      "primitive_type": "pallet_rack_array",
+      "position": {
+        "x": -5.0,
+        "y": -4.0,
+        "z": 1.6
+      },
+      "size": {
+        "x": 6.08,
+        "y": 1.2,
+        "z": 3.0
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "visible": true,
+      "locked": false,
+      "metadata": {
+        "template_key": "cyberwave/pallet_rack_array",
+        "template_version": "1.0.0",
+        "physics": {
+          "body_type": "static",
+          "fixed_base": true,
+          "disable_collision": false
+        }
+      },
+      "revision": "2026-12-05T05:58:43.834509+00:00",
+      "support_levels": [
+        {
+          "level": 1,
+          "top_z_m": 0.64
+        },
+        {
+          "level": 2,
+          "top_z_m": 1.64
+        },
+        {
+          "level": 3,
+          "top_z_m": 2.64
+        }
+      ]
+    },
+    {
+      "id": "rack-d",
+      "name": "Storage rack D southeast",
+      "primitive_type": "pallet_rack_array",
+      "position": {
+        "x": 5.0,
+        "y": -4.0,
+        "z": 1.6
+      },
+      "size": {
+        "x": 6.08,
+        "y": 1.2,
+        "z": 3.0
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "visible": true,
+      "locked": false,
+      "metadata": {
+        "template_key": "cyberwave/pallet_rack_array",
+        "template_version": "1.0.0",
+        "physics": {
+          "body_type": "static",
+          "fixed_base": true,
+          "disable_collision": false
+        }
+      },
+      "revision": "2026-12-05T05:58:44.534147+00:00",
+      "support_levels": [
+        {
+          "level": 1,
+          "top_z_m": 0.64
+        },
+        {
+          "level": 2,
+          "top_z_m": 1.64
+        },
+        {
+          "level": 3,
+          "top_z_m": 2.64
+        }
+      ]
+    },
+    {
+      "id": "parts-shelves",
+      "name": "Small parcel shelving north wall",
+      "primitive_type": "shelf_array",
+      "position": {
+        "x": 0.0,
+        "y": 7.5,
+        "z": 1.1
+      },
+      "size": {
+        "x": 4.04,
+        "y": 0.6,
+        "z": 2.0
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "visible": true,
+      "locked": false,
+      "metadata": {
+        "template_key": "cyberwave/shelf_array",
+        "template_version": "1.0.0",
+        "physics": {
+          "body_type": "static",
+          "fixed_base": true,
+          "disable_collision": false
+        }
+      },
+      "revision": "2026-12-05T05:58:46.044108+00:00",
+      "support_levels": [
+        {
+          "level": 1,
+          "top_z_m": 0.37
+        },
+        {
+          "level": 2,
+          "top_z_m": 0.87
+        },
+        {
+          "level": 3,
+          "top_z_m": 1.37
+        },
+        {
+          "level": 4,
+          "top_z_m": 1.87
+        }
+      ]
+    },
+    {
+      "id": "lane-north",
+      "name": "Main navigation aisle north yellow boundary",
+      "primitive_type": "floor_marker",
+      "position": {
+        "x": 0.0,
+        "y": 2.0,
+        "z": 0.104
+      },
+      "size": {
+        "x": 22.0,
+        "y": 0.1,
+        "z": 0.008
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "visible": true,
+      "locked": false,
+      "metadata": {
+        "ui_icon": "surface",
+        "template_key": "cyberwave/floor_marker",
+        "semantic_tags": [
+          "marker",
+          "navigation",
+          "testing",
+          "lab",
+          "warehouse",
+          "inspection"
+        ],
+        "collision_role": "visual_marker",
+        "template_version": "1.0.0",
+        "physics": {
+          "body_type": "static",
+          "fixed_base": true,
+          "disable_collision": true
+        }
+      },
+      "revision": "2026-12-05T05:58:47.104397+00:00"
+    },
+    {
+      "id": "lane-south",
+      "name": "Main navigation aisle south yellow boundary",
+      "primitive_type": "floor_marker",
+      "position": {
+        "x": 0.0,
+        "y": -2.0,
+        "z": 0.104
+      },
+      "size": {
+        "x": 22.0,
+        "y": 0.1,
+        "z": 0.008
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "visible": true,
+      "locked": false,
+      "metadata": {
+        "ui_icon": "surface",
+        "template_key": "cyberwave/floor_marker",
+        "semantic_tags": [
+          "marker",
+          "navigation",
+          "testing",
+          "lab",
+          "warehouse",
+          "inspection"
+        ],
+        "collision_role": "visual_marker",
+        "template_version": "1.0.0",
+        "physics": {
+          "body_type": "static",
+          "fixed_base": true,
+          "disable_collision": true
+        }
+      },
+      "revision": "2026-12-05T05:58:48.151865+00:00"
+    },
+    {
+      "id": "cross-west",
+      "name": "Cross aisle west boundary",
+      "primitive_type": "floor_marker",
+      "position": {
+        "x": -1.5,
+        "y": 0.0,
+        "z": 0.104
+      },
+      "size": {
+        "x": 0.1,
+        "y": 15.0,
+        "z": 0.008
+      },
+      "rotation": {
+        "w": 0.7071067811847432,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.7071067811883519
+      },
+      "visible": true,
+      "locked": false,
+      "metadata": {
+        "ui_icon": "surface",
+        "template_key": "cyberwave/floor_marker",
+        "semantic_tags": [
+          "marker",
+          "navigation",
+          "testing",
+          "lab",
+          "warehouse",
+          "inspection"
+        ],
+        "collision_role": "visual_marker",
+        "template_version": "1.0.0",
+        "physics": {
+          "body_type": "static",
+          "fixed_base": true,
+          "disable_collision": true
+        }
+      },
+      "revision": "2026-12-05T05:58:49.205507+00:00"
+    },
+    {
+      "id": "cross-east",
+      "name": "Cross aisle east boundary",
+      "primitive_type": "floor_marker",
+      "position": {
+        "x": 1.5,
+        "y": 0.0,
+        "z": 0.104
+      },
+      "size": {
+        "x": 0.1,
+        "y": 15.0,
+        "z": 0.008
+      },
+      "rotation": {
+        "w": 0.7071067811847432,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.7071067811883519
+      },
+      "visible": true,
+      "locked": false,
+      "metadata": {
+        "ui_icon": "surface",
+        "template_key": "cyberwave/floor_marker",
+        "semantic_tags": [
+          "marker",
+          "navigation",
+          "testing",
+          "lab",
+          "warehouse",
+          "inspection"
+        ],
+        "collision_role": "visual_marker",
+        "template_version": "1.0.0",
+        "physics": {
+          "body_type": "static",
+          "fixed_base": true,
+          "disable_collision": true
+        }
+      },
+      "revision": "2026-12-05T05:58:50.295516+00:00"
+    },
+    {
+      "id": "start-pad",
+      "name": "Green START floor marking",
+      "primitive_type": "floor_marker",
+      "position": {
+        "x": -10.0,
+        "y": 0.0,
+        "z": 0.104
+      },
+      "size": {
+        "x": 1.8,
+        "y": 1.8,
+        "z": 0.008
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "visible": true,
+      "locked": false,
+      "metadata": {
+        "ui_icon": "surface",
+        "template_key": "cyberwave/floor_marker",
+        "semantic_tags": [
+          "marker",
+          "navigation",
+          "testing",
+          "lab",
+          "warehouse",
+          "inspection"
+        ],
+        "collision_role": "visual_marker",
+        "template_version": "1.0.0",
+        "physics": {
+          "body_type": "static",
+          "fixed_base": true,
+          "disable_collision": true
+        }
+      },
+      "revision": "2026-12-05T05:59:14.496625+00:00"
+    },
+    {
+      "id": "destination-pad",
+      "name": "Blue DESTINATION floor marking",
+      "primitive_type": "floor_marker",
+      "position": {
+        "x": 10.0,
+        "y": 0.0,
+        "z": 0.104
+      },
+      "size": {
+        "x": 1.8,
+        "y": 1.8,
+        "z": 0.008
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "visible": true,
+      "locked": false,
+      "metadata": {
+        "ui_icon": "surface",
+        "template_key": "cyberwave/floor_marker",
+        "semantic_tags": [
+          "marker",
+          "navigation",
+          "testing",
+          "lab",
+          "warehouse",
+          "inspection"
+        ],
+        "collision_role": "visual_marker",
+        "template_version": "1.0.0",
+        "physics": {
+          "body_type": "static",
+          "fixed_base": true,
+          "disable_collision": true
+        }
+      },
+      "revision": "2026-12-05T05:59:14.907245+00:00"
+    },
+    {
+      "id": "obstacle-carton-large",
+      "name": "Obstacle large fallen carton",
+      "primitive_type": "box",
+      "position": {
+        "x": -5.273919,
+        "y": 0.95,
+        "z": 0.475
+      },
+      "size": {
+        "x": 0.8,
+        "y": 0.65,
+        "z": 0.75
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "visible": true,
+      "locked": false,
+      "metadata": {
+        "template_key": "cyberwave/box",
+        "template_version": "1.0.0",
+        "physics": {
+          "body_type": "dynamic",
+          "fixed_base": false,
+          "disable_collision": false
+        }
+      },
+      "revision": "2026-12-05T07:35:42.120811+00:00"
+    },
+    {
+      "id": "obstacle-carton-medium",
+      "name": "Obstacle medium carton",
+      "primitive_type": "box",
+      "position": {
+        "x": 0.980564,
+        "y": -0.85,
+        "z": 0.35
+      },
+      "size": {
+        "x": 0.65842,
+        "y": 0.592438,
+        "z": 0.5
+      },
+      "rotation": {
+        "w": 0.9887710779360422,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.14943813247359933
+      },
+      "visible": true,
+      "locked": false,
+      "metadata": {
+        "template_key": "cyberwave/box",
+        "template_version": "1.0.0",
+        "physics": {
+          "body_type": "dynamic",
+          "fixed_base": false,
+          "disable_collision": false
+        }
+      },
+      "revision": "2026-12-05T07:35:16.651786+00:00"
+    },
+    {
+      "id": "obstacle-pallet",
+      "name": "Obstacle palletized load at aisle edge",
+      "primitive_type": "pallet_stack",
+      "position": {
+        "x": 5.0,
+        "y": 1.2,
+        "z": 0.385
+      },
+      "size": {
+        "x": 1.2,
+        "y": 1.0,
+        "z": 0.57
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "visible": true,
+      "locked": false,
+      "metadata": {
+        "template_key": "cyberwave/pallet_stack",
+        "template_version": "1.0.0",
+        "physics": {
+          "body_type": "dynamic",
+          "fixed_base": false,
+          "disable_collision": false
+        }
+      },
+      "revision": "2026-12-05T06:00:32.400578+00:00"
+    },
+    {
+      "id": "obstacle-small-a",
+      "name": "Obstacle low small package",
+      "primitive_type": "box",
+      "position": {
+        "x": -0.275337,
+        "y": 0.85,
+        "z": 0.18
+      },
+      "size": {
+        "x": 0.25,
+        "y": 0.2,
+        "z": 0.16
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "visible": true,
+      "locked": false,
+      "metadata": {
+        "template_key": "cyberwave/box",
+        "template_version": "1.0.0",
+        "physics": {
+          "body_type": "dynamic",
+          "fixed_base": false,
+          "disable_collision": false
+        }
+      },
+      "revision": "2026-12-05T07:35:21.443438+00:00"
+    },
+    {
+      "id": "obstacle-small-b",
+      "name": "Obstacle small parts bin",
+      "primitive_type": "box",
+      "position": {
+        "x": 7.0,
+        "y": -1.15,
+        "z": 0.22
+      },
+      "size": {
+        "x": 0.35,
+        "y": 0.3,
+        "z": 0.24
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "visible": true,
+      "locked": false,
+      "metadata": {
+        "template_key": "cyberwave/box",
+        "template_version": "1.0.0",
+        "physics": {
+          "body_type": "dynamic",
+          "fixed_base": false,
+          "disable_collision": false
+        }
+      },
+      "revision": "2026-12-05T06:01:09.391517+00:00"
+    },
+    {
+      "id": "warehouse-lights",
+      "name": "Overhead warehouse light grid",
+      "primitive_type": "ceiling_light_array",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 4.63
+      },
+      "size": {
+        "x": 16.2,
+        "y": 10.3,
+        "z": 0.06
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "visible": true,
+      "locked": false,
+      "metadata": {
+        "ui_icon": "lightbulb",
+        "template_key": "cyberwave/ceiling_light_array",
+        "min_mount_z_m": 2.0,
+        "semantic_tags": [
+          "ceiling",
+          "overhead",
+          "lighting",
+          "lab",
+          "office",
+          "warehouse"
+        ],
+        "placement_role": "overhead",
+        "spatial_traits": [
+          "overhead",
+          "ceiling_mounted"
+        ],
+        "template_version": "1.0.0",
+        "default_mount_z_m": 2.6,
+        "physics": {
+          "body_type": "static",
+          "fixed_base": true,
+          "disable_collision": false
+        }
+      },
+      "revision": "2026-12-05T06:01:14.927976+00:00"
+    },
+    {
+      "id": "stock-a1",
+      "name": "Rack A lower cartons",
+      "primitive_type": "box",
+      "position": {
+        "x": -7.0,
+        "y": 4.0,
+        "z": 0.965
+      },
+      "size": {
+        "x": 1.4,
+        "y": 0.9,
+        "z": 0.65
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "visible": true,
+      "locked": false,
+      "metadata": {
+        "template_key": "cyberwave/box",
+        "template_version": "1.0.0",
+        "physics": {
+          "body_type": "dynamic",
+          "fixed_base": false,
+          "disable_collision": false
+        }
+      },
+      "revision": "2026-12-05T06:02:48.410094+00:00"
+    },
+    {
+      "id": "stock-a2",
+      "name": "Rack A middle carton",
+      "primitive_type": "box",
+      "position": {
+        "x": -5.0,
+        "y": 4.0,
+        "z": 1.99
+      },
+      "size": {
+        "x": 1.3,
+        "y": 0.85,
+        "z": 0.7
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "visible": true,
+      "locked": false,
+      "metadata": {
+        "template_key": "cyberwave/box",
+        "template_version": "1.0.0",
+        "physics": {
+          "body_type": "dynamic",
+          "fixed_base": false,
+          "disable_collision": false
+        }
+      },
+      "revision": "2026-12-05T06:02:49.447309+00:00"
+    },
+    {
+      "id": "stock-a3",
+      "name": "Rack A upper carton",
+      "primitive_type": "box",
+      "position": {
+        "x": -3.0,
+        "y": 4.0,
+        "z": 2.965
+      },
+      "size": {
+        "x": 1.4,
+        "y": 0.85,
+        "z": 0.65
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "visible": true,
+      "locked": false,
+      "metadata": {
+        "template_key": "cyberwave/box",
+        "template_version": "1.0.0",
+        "physics": {
+          "body_type": "dynamic",
+          "fixed_base": false,
+          "disable_collision": false
+        }
+      },
+      "revision": "2026-12-05T06:02:50.216141+00:00"
+    },
+    {
+      "id": "stock-b1",
+      "name": "Rack B lower carton",
+      "primitive_type": "box",
+      "position": {
+        "x": 3.0,
+        "y": 4.0,
+        "z": 0.965
+      },
+      "size": {
+        "x": 1.4,
+        "y": 0.9,
+        "z": 0.65
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "visible": true,
+      "locked": false,
+      "metadata": {
+        "template_key": "cyberwave/box",
+        "template_version": "1.0.0",
+        "physics": {
+          "body_type": "dynamic",
+          "fixed_base": false,
+          "disable_collision": false
+        }
+      },
+      "revision": "2026-12-05T06:02:50.595257+00:00"
+    },
+    {
+      "id": "stock-b2",
+      "name": "Rack B middle carton",
+      "primitive_type": "box",
+      "position": {
+        "x": 5.0,
+        "y": 4.0,
+        "z": 1.99
+      },
+      "size": {
+        "x": 1.3,
+        "y": 0.85,
+        "z": 0.7
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "visible": true,
+      "locked": false,
+      "metadata": {
+        "template_key": "cyberwave/box",
+        "template_version": "1.0.0",
+        "physics": {
+          "body_type": "dynamic",
+          "fixed_base": false,
+          "disable_collision": false
+        }
+      },
+      "revision": "2026-12-05T06:02:51.104652+00:00"
+    },
+    {
+      "id": "stock-b3",
+      "name": "Rack B upper carton",
+      "primitive_type": "box",
+      "position": {
+        "x": 7.0,
+        "y": 4.0,
+        "z": 2.965
+      },
+      "size": {
+        "x": 1.4,
+        "y": 0.85,
+        "z": 0.65
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "visible": true,
+      "locked": false,
+      "metadata": {
+        "template_key": "cyberwave/box",
+        "template_version": "1.0.0",
+        "physics": {
+          "body_type": "dynamic",
+          "fixed_base": false,
+          "disable_collision": false
+        }
+      },
+      "revision": "2026-12-05T06:02:51.970522+00:00"
+    },
+    {
+      "id": "stock-c1",
+      "name": "Rack C lower carton",
+      "primitive_type": "box",
+      "position": {
+        "x": -7.0,
+        "y": -4.0,
+        "z": 0.965
+      },
+      "size": {
+        "x": 1.4,
+        "y": 0.9,
+        "z": 0.65
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "visible": true,
+      "locked": false,
+      "metadata": {
+        "template_key": "cyberwave/box",
+        "template_version": "1.0.0",
+        "physics": {
+          "body_type": "dynamic",
+          "fixed_base": false,
+          "disable_collision": false
+        }
+      },
+      "revision": "2026-12-05T06:02:52.658427+00:00"
+    },
+    {
+      "id": "stock-c2",
+      "name": "Rack C middle carton",
+      "primitive_type": "box",
+      "position": {
+        "x": -5.0,
+        "y": -4.0,
+        "z": 1.99
+      },
+      "size": {
+        "x": 1.3,
+        "y": 0.85,
+        "z": 0.7
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "visible": true,
+      "locked": false,
+      "metadata": {
+        "template_key": "cyberwave/box",
+        "template_version": "1.0.0",
+        "physics": {
+          "body_type": "dynamic",
+          "fixed_base": false,
+          "disable_collision": false
+        }
+      },
+      "revision": "2026-12-05T06:02:53.166886+00:00"
+    },
+    {
+      "id": "stock-c3",
+      "name": "Rack C upper carton",
+      "primitive_type": "box",
+      "position": {
+        "x": -3.0,
+        "y": -4.0,
+        "z": 2.965
+      },
+      "size": {
+        "x": 1.4,
+        "y": 0.85,
+        "z": 0.65
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "visible": true,
+      "locked": false,
+      "metadata": {
+        "template_key": "cyberwave/box",
+        "template_version": "1.0.0",
+        "physics": {
+          "body_type": "dynamic",
+          "fixed_base": false,
+          "disable_collision": false
+        }
+      },
+      "revision": "2026-12-05T06:02:53.451038+00:00"
+    },
+    {
+      "id": "stock-d1",
+      "name": "Rack D lower carton",
+      "primitive_type": "box",
+      "position": {
+        "x": 3.003909,
+        "y": -4.0,
+        "z": 0.965
+      },
+      "size": {
+        "x": 1.4,
+        "y": 0.9,
+        "z": 0.65
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "visible": true,
+      "locked": false,
+      "metadata": {
+        "template_key": "cyberwave/box",
+        "template_version": "1.0.0",
+        "physics": {
+          "body_type": "dynamic",
+          "fixed_base": false,
+          "disable_collision": false
+        }
+      },
+      "revision": "2026-12-05T06:25:26.407314+00:00"
+    },
+    {
+      "id": "stock-d2",
+      "name": "Rack D middle carton",
+      "primitive_type": "box",
+      "position": {
+        "x": 5.0,
+        "y": -4.0,
+        "z": 1.99
+      },
+      "size": {
+        "x": 1.3,
+        "y": 0.85,
+        "z": 0.7
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "visible": true,
+      "locked": false,
+      "metadata": {
+        "template_key": "cyberwave/box",
+        "template_version": "1.0.0",
+        "physics": {
+          "body_type": "dynamic",
+          "fixed_base": false,
+          "disable_collision": false
+        }
+      },
+      "revision": "2026-12-05T06:02:55.840475+00:00"
+    }
+  ],
+  "spatial_primitives": {
+    "areas": {
+      "count": 0,
+      "purpose": "Named semantic zones used for patrol, inspection, restrictions, navigation, staging, search, and coverage; not tangible floor, ground, wall, or obstacle geometry."
+    },
+    "waypoints": {
+      "count": 5,
+      "purpose": "Named navigation targets with coordinates used for routes and arrival triggers."
+    },
+    "static_geometry": {
+      "count": 39,
+      "purpose": "Procedural primitives such as ground/floor surfaces, floor plans, walls, stairs, ladders, platforms, boxes, obstacles, and other visible physical geometry.",
+      "support_levels": "Racks, shelves, carts and cabinets list support_levels, lowest first. Place an object on one with snap_target {kind:'procedural_primitive', id, level}."
+    }
+  },
+  "settings_keys": [
+    "_workspace_uuid",
+    "agent_creation",
+    "areas",
+    "navigation",
+    "procedural_primitives",
+    "waypoints"
+  ],
+  "navigation": {
+    "proof": {
+      "root": "map@scene",
+      "nodes": [
+        {
+          "id": "map@scene",
+          "rule": "given",
+          "claim": {
+            "pose": {
+              "yaw_deg": 0.0,
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "w": 1.0,
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            },
+            "target": {
+              "kind": "map"
+            },
+            "reference": {
+              "kind": "scene"
+            }
+          },
+          "facts": {
+            "anchor_source": "generated",
+            "anchor_status": "localized"
+          },
+          "source": {
+            "ref": {
+              "map_uuid": "30830907-3a6b-4289-9f83-1834bca97932"
+            },
+            "kind": "navigation_anchor"
+          },
+          "status": "proved",
+          "premises": []
+        }
+      ],
+      "schema": "pose_proof/v1"
+    },
+    "scale": 1.0,
+    "origin": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    "frame_id": "map",
+    "map_uuid": "30830907-3a6b-4289-9f83-1834bca97932",
+    "yaw_offset": 0.0,
+    "anchor_source": "generated"
+  }
+}
