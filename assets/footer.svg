@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="84" viewBox="0 0 960 84" role="img" aria-label="Cyberwave Warehouse AMR Footer">
+  <defs>
+    <linearGradient id="cwfBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#050811"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="cwfLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="84" rx="12" fill="url(#cwfBg)" stroke="#1e293b"/>
+  <rect x="0" y="81" width="960" height="3" rx="2" fill="url(#cwfLine)"/>
+  <text x="480" y="38" text-anchor="middle" fill="#e2e8f0" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="600">
+    Cyberwave Warehouse AMR · Built by Vikrant Sushilkumar Gawai
+  </text>
+  <text x="480" y="60" text-anchor="middle" fill="#94a3b8" font-family="'Consolas', monospace" font-size="12">
+    Physical AI · MuJoCo Simulation · YOLO-World Computer Vision · Autonomous Robotics
+  </text>
+</svg>
